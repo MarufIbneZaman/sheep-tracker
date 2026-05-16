@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SheepTrack Pro</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Lightweight QR Code Generator -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>🐑 SheepTrack Pro</h1>
+    <nav>
+      <button data-view="dashboard" class="nav-btn active">📊 Dashboard</button>
+      <button data-view="add" class="nav-btn">➕ Add/Edit</button>
+      <button data-view="backup" class="nav-btn">💾 Backup</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="view active">
+      <div class="controls">
+        <input type="text" id="search" placeholder="🔍 Search by ID, Tag, or Status...">
+        <select id="filter-status">
+          <option value="all">All Status</option>
+          <option value="Active">Active</option>
+          <option value="Pregnant">Pregnant</option>
+          <option value="Quarantined">Quarantined</option>
+          <option value="Sold">Sold</option>
+          <option value="Deceased">Deceased</option>
+        </select>
+      </div>
+      <div id="sheep-grid" class="grid"></div>
+      <p id="empty-msg" class="hidden">No sheep found. Add your first sheep to get started.</p>
+    </section>
+
+    <!-- ADD/EDIT FORM -->
+    <section id="add" class="view hidden">
+      <h2 id="form-title">➕ Add New Sheep</h2>
+      <form id="sheep-form">
+        <input type="hidden" id="edit-id">
+        <div class="form-grid">
+          <div class="field"><label>Sheep ID *</label><input type="text" id="sheep-id" required placeholder="e.g., SHEEP-001"></div>
+          <div class="field"><label>Ear Tag / Name</label><input type="text" id="tag" placeholder="e.g., E-42"></div>
+          <div class="field"><label>Date of Birth</label><input type="date" id="dob"></div>
+          <div class="field"><label>Dam (Mother ID)</label><input type="text" id="dam" placeholder="Mother's ID"></div>
+          <div class="field"><label>Siblings (comma-separated)</label><input type="text" id="siblings" placeholder="SHEEP-002, SHEEP-003"></div>
+          <div class="field"><label>Last Insemination</label><input type="date" id="insemination"></div>
+          <div class="field"><label>Last Lambing</label><input type="date" id="lambing"></div>
+          <div class="field"><label>Health Notes</label><textarea id="health" rows="2" placeholder="Medications, injuries, etc."></textarea></div>
+          <div class="field"><label>Vaccination Dates</label><input type="text" id="vaccines" placeholder="2024-03-10, 2024-09-15"></div>
+          <div class="field"><label>Last Shearing</label><input type="date" id="last-shear"></div>
+          <div class="field"><label>Status</label>
+            <select id="status">
+              <option>Active</option><option>Pregnant</option><option>Quarantined</option><option>Sold</option><option>Deceased</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn primary">💾 Save Record</button>
+          <button type="button" class="btn secondary" onclick="resetForm()">🗑 Clear</button>
+        </div>
+      </form>
+      <div id="qr-container" class="hidden">
+        <h3>📱 QR Code for this Sheep</h3>
+        <div id="qr-code"></div>
+        <p class="hint">Scan with phone camera to open this record instantly.</p>
+      </div>
+    </section>
+
+    <!-- SINGLE RECORD VIEW -->
+    <section id="record" class="view hidden">
+      <button class="btn secondary back-btn" onclick="showView('dashboard')">← Back to Dashboard</button>
+      <h2 id="record-title">Sheep Record</h2>
+      <div id="record-details" class="record-card"></div>
+      <div class="btn-row">
+        <button class="btn primary" id="edit-btn">✏️ Edit</button>
+        <button class="btn danger" id="delete-btn">🗑 Delete</button>
+        <button class="btn secondary" id="print-qr-btn">🖨 Print QR Tag</button>
+      </div>
+      <div id="record-qr" class="qr-print hidden"></div>
+    </section>
+
+    <!-- BACKUP/RESTORE -->
+    <section id="backup" class="view hidden">
+      <h2>💾 Data Backup & Restore</h2>
+      <p class="hint">Your data is stored locally in this browser. Export regularly to avoid loss.</p>
+      <div class="btn-row">
+        <button class="btn primary" onclick="exportData()">📥 Export JSON</button>
+        <label class="btn secondary">
+          📤 Import JSON
+          <input type="file" id="import-file" accept=".json" hidden onchange="importData(this)">
+        </label>
+      </div>
+      <div id="backup-status"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
